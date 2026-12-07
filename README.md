@@ -16,7 +16,7 @@ Fuente para OBS Studio que dibuja un **squircle**: un rectángulo con esquinas d
 
 Sirve como máscara o forma para otros filtros, por ejemplo como fuente de forma de un efecto de vidrio.
 
-**Estado:** versión 0.1.0, compilada para OBS 33. Probada en Windows; los paquetes de macOS y Ubuntu salen del mismo código pero no se han probado.
+**Estado:** versión 0.1.0, compilada para OBS 33. Probada en Windows y en Ubuntu 26.04 (WSL); el paquete de macOS sale del mismo código pero no se ha probado.
 
 ## Descarga e instalación
 
@@ -49,34 +49,60 @@ En Linux, el `.deb` instala en `/usr`, donde busca plugins el OBS del PPA de Ubu
 Siguiendo las [directrices de recursos de OBS](https://obsproject.com/forum/resources/) y la [política de IA de OBS Studio](https://github.com/obsproject/obs-studio/blob/master/CONTRIBUTING.md#aimachine-learning-policy):
 
 - **Asistencia de IA:** Este plugin se desarrolló con apoyo de asistentes de programación de IA para la implementación en C, el shader GPU de función de distancia, el CI multiplataforma y la documentación, bajo dirección, revisión y pruebas del autor.
-- **Verificación y pruebas:** Compilado en CI para Windows, macOS y Ubuntu, y probado en vivo en OBS Studio 33 en Windows (los paquetes de macOS y Ubuntu salen del mismo código sin pruebas en hardware).
+- **Verificación y pruebas:** Compilado en CI para Windows, macOS y Ubuntu, y probado en vivo en OBS Studio 33 en Windows y en Ubuntu 26.04 (WSL) (el paquete de macOS sale del mismo código sin pruebas en hardware).
 
 ---
 
 ## English
 
-An OBS Studio source that draws a **squircle**: a rectangle with superellipse corners (|x|ⁿ + |y|ⁿ = 1), the iOS icon shape. It is drawn on the GPU from a signed distance function, so edges stay anti-aliased at any size and scale.
+An OBS Studio source that draws a **squircle**: a rectangle with superellipse corners (|x|ⁿ + |y|ⁿ = 1), the shape of iOS icons. It is drawn on the GPU with a distance function, so the edges come out anti-aliased at any size and scale.
+
+<img src="images/squircle.png" alt="Four squircles: curvature 5, curvature 2 (circle), a rectangle and one with only a border" width="900">
+
+<sub>Curvature 5 · curvature 2 (circle) · rectangle at 70 % roundness · outline only.</sub>
 
 - **Width** and **Height** in pixels.
-- **Corner roundness** (0–100 %): radius as a percentage of half the shorter side; 100 % on a square gives the classic squircle.
-- **Corner curvature** (2–12): 2 = circular corners (a regular rounded rectangle); 4–5 = squircle; higher values approach a sharp corner.
-- **Fill color** and **border color**, both with alpha. A transparent fill leaves just the outline.
+- **Corner roundness** (0–100 %): radius as a percentage of half the shorter side. 100 % on a square gives the classic squircle.
+- **Corner curvature** (2–12): 2 = circular corners (a regular rounded rectangle); 4 to 5 = squircle; higher values get closer to a square corner.
+- **Fill color** and **border color**, both with transparency. With a transparent fill only the outline is left.
 - **Border width** (px), drawn inward.
 
-**Download:** [latest release](https://github.com/hjmeneses/obs-squircle/releases/latest) (built for OBS 33; tested on Windows, macOS and Ubuntu packages untested). Windows: with OBS closed, extract the zip into `C:\ProgramData\obs-studio\plugins`. Ubuntu: `sudo apt install ./squircle-<version>-x86_64-linux-gnu.deb`. macOS: install the `.pkg`. Then **+ → Squircle** in a scene. Build with the commands above.
+It works as a mask or shape for other filters, for example as the shape source of a glass effect.
+
+**Status:** version 0.1.0, built for OBS 33. Tested on Windows and on Ubuntu 26.04 (WSL); the macOS package is built from the same code but untested.
+
+### Download and install
+
+Download the latest [release](https://github.com/hjmeneses/obs-squircle/releases/latest) (built for OBS 33):
+
+- **Windows:** with OBS closed, unzip the `.zip` into `C:\ProgramData\obs-studio\plugins`.
+- **Ubuntu:** `sudo apt install ./squircle-<version>-x86_64-linux-gnu.deb`.
+- **macOS:** install the `.pkg`.
+
+In a scene: **+ → Squircle**.
+
+### Build
+
+Requires CMake 3.28+ and Visual Studio 2022 with C++.
+
+```powershell
+cmake --preset windows-x64
+cmake --build --preset windows-x64
+cmake --install build_x64 --config RelWithDebInfo --prefix release
+```
 
 ### macOS and Linux
 
-The plugin is built in CI for macOS and Ubuntu on every change. Its GPU effect (`data/effects/squircle.effect`) was also checked without opening OBS, using the same GLSL translation OBS performs on macOS and Linux and compiling the result with glslang (the OpenGL reference compiler), as well as with the Direct3D compiler: it compiles on both. It was also tried in real OBS 33. The effect loads without errors on OpenGL and Direct3D on Windows, and on OpenGL with Mesa on Ubuntu 26.04 (WSL). On that Ubuntu the plugin was installed from the release `.deb`, OBS loaded it, and the screenshots show the shape. It still needs a try on a Mac; if something looks different there, please open an issue.
+The plugin is built in CI for macOS and Ubuntu on every change. Its GPU effect (`data/effects/squircle.effect`) was also checked without opening OBS, using the same GLSL translation OBS performs on macOS and Linux and compiling the result with glslang (the OpenGL reference compiler), as well as with the Direct3D compiler: it compiles on both. It was also tried in real OBS 33. The effect loads without errors on OpenGL and Direct3D on Windows, and on OpenGL with Mesa on Ubuntu 26.04 (WSL). On that Ubuntu the plugin was installed from the release `.deb`, OBS loaded it, and the shape shows in the captures. It still needs a try on a Mac; if something looks different there, please open an issue.
 
-On Linux, the `.deb` installs to `/usr`, where the OBS from the Ubuntu PPA (`ppa:obsproject/obs-studio`) looks for plugins. The OBS `.deb` published on GitHub installs to `/usr/local` and doesn't look in `/usr`. With that OBS, link `/usr/lib/x86_64-linux-gnu/obs-plugins/squircle.so` into `/usr/local/lib/x86_64-linux-gnu/obs-plugins/` and `/usr/share/obs/obs-plugins/squircle` into `/usr/local/share/obs/obs-plugins/`.
+On Linux, the `.deb` installs to `/usr`, where the OBS from the Ubuntu PPA (`ppa:obsproject/obs-studio`) looks for plugins. The OBS `.deb` published on GitHub installs to `/usr/local` and does not look in `/usr`. With that OBS, link `/usr/lib/x86_64-linux-gnu/obs-plugins/squircle.so` into `/usr/local/lib/x86_64-linux-gnu/obs-plugins/` and `/usr/share/obs/obs-plugins/squircle` into `/usr/local/share/obs/obs-plugins/`.
 
 ### Development Transparency & AI Disclosure
 
 In compliance with the [OBS Project Resource Guidelines](https://obsproject.com/forum/resources/) and the [OBS AI/Machine Learning Policy](https://github.com/obsproject/obs-studio/blob/master/CONTRIBUTING.md#aimachine-learning-policy):
 
 - **AI Assistance:** This plugin was developed with the assistance of AI coding tools for C implementation, the GPU signed-distance shader, cross-platform CI, and documentation, under the author's direction, review, and testing.
-- **Verification & Testing:** Built in CI for Windows, macOS, and Ubuntu, and tested live in OBS Studio 33 on Windows (macOS and Ubuntu packages are built from the same code and untested on hardware).
+- **Verification & Testing:** Built in CI for Windows, macOS, and Ubuntu, and tested live in OBS Studio 33 on Windows and on Ubuntu 26.04 (WSL) (the macOS package is built from the same code and untested on hardware).
 
 ## License
 
