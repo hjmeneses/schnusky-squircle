@@ -1,4 +1,4 @@
-# Squircle
+# Schnusky Squircle for OBS
 
 *English below.*
 
@@ -20,7 +20,7 @@ Sirve como máscara o forma para otros filtros, por ejemplo como fuente de forma
 
 ## Descarga e instalación
 
-Descarga el último [release](https://github.com/hjmeneses/obs-squircle/releases/latest) (compilado para OBS 33):
+Descarga el último [release](https://github.com/hjmeneses/schnusky-squircle/releases/latest) (compilado para OBS 33):
 
 - **Windows:** con OBS cerrado, descomprime el `.zip` en `C:\ProgramData\obs-studio\plugins`.
 - **Ubuntu:** `sudo apt install ./squircle-<versión>-x86_64-linux-gnu.deb`.
@@ -73,7 +73,7 @@ It works as a mask or shape for other filters, for example as the shape source o
 
 ### Download and install
 
-Download the latest [release](https://github.com/hjmeneses/obs-squircle/releases/latest) (built for OBS 33):
+Download the latest [release](https://github.com/hjmeneses/schnusky-squircle/releases/latest) (built for OBS 33):
 
 - **Windows:** with OBS closed, unzip the `.zip` into `C:\ProgramData\obs-studio\plugins`.
 - **Ubuntu:** `sudo apt install ./squircle-<version>-x86_64-linux-gnu.deb`.
