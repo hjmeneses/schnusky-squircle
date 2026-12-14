@@ -16,7 +16,7 @@ Fuente para OBS Studio que dibuja un **squircle**: un rectángulo con esquinas d
 
 Sirve como máscara o forma para otros filtros, por ejemplo como fuente de forma de un efecto de vidrio.
 
-**Estado:** versión 0.1.0, compilada para OBS 33. Probada en Windows y en Ubuntu 26.04 (WSL); el paquete de macOS sale del mismo código pero no se ha probado.
+**Estado:** versión 0.1.1, compilada para OBS 33. Probada en Windows y en Ubuntu 26.04 (WSL); el paquete de macOS sale del mismo código pero no se ha probado.
 
 ## Descarga e instalación
 
@@ -69,7 +69,7 @@ An OBS Studio source that draws a **squircle**: a rectangle with superellipse co
 
 It works as a mask or shape for other filters, for example as the shape source of a glass effect.
 
-**Status:** version 0.1.0, built for OBS 33. Tested on Windows and on Ubuntu 26.04 (WSL); the macOS package is built from the same code but untested.
+**Status:** version 0.1.1, built for OBS 33. Tested on Windows and on Ubuntu 26.04 (WSL); the macOS package is built from the same code but untested.
 
 ### Download and install
 
