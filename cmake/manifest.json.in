@@ -1,0 +1,16 @@
+{
+  "display_name": "Schnusky Squircle for OBS",
+  "id": "com.github.hjmeneses.squircle",
+  "version": "@PLUGIN_VERSION@",
+  "authors": ["hjmeneses"],
+  "name": "squircle",
+  "description": "Squircle shape source for OBS Studio: a rectangle with superellipse corners, anti-aliased at any size",
+  "os_arch": "windows-x64, macos, ubuntu-x86_64",
+  "urls": {
+    "repository": "https://github.com/hjmeneses/schnusky-squircle",
+    "website": "https://github.com/hjmeneses/schnusky-squircle",
+    "support": "https://github.com/hjmeneses/schnusky-squircle/issues"
+  },
+  "has_banner": false,
+  "has_icon": false
+}
